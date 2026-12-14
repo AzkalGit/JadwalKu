@@ -25,6 +25,10 @@ const jadwal = [
 
 ];
 
+function formatJadwal(matkul) {
+    return `${matkul.title}: ${matkul.start} - ${matkul.end}`;
+};
+
 for (const matkul of jadwal) {
-    console.log(`${matkul.title}: ${matkul.start} - ${matkul.end}`);
-}
+    console.log(formatJadwal(matkul));
+};
