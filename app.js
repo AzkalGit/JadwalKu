@@ -26,5 +26,5 @@ const jadwal = [
 ];
 
 for (const matkul of jadwal) {
-    console.log(matkul.title,":", matkul.start, "-", matkul.end)
+    console.log(`${matkul.title}: ${matkul.start} - ${matkul.end}`);
 }
