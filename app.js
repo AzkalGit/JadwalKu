@@ -25,10 +25,19 @@ const jadwal = [
 
 ];
 
-function formatJadwal(matkul) {
-    return `${matkul.title}: ${matkul.start} - ${matkul.end}`;
-};
+// function formatJadwal(matkul) {
+//     return `${matkul.title}: ${matkul.start} - ${matkul.end}`;
+// };
+
+const formatJadwal = (matkul) => `${matkul.title}: ${matkul.start} - ${matkul.end}`;
 
 for (const matkul of jadwal) {
     console.log(formatJadwal(matkul));
-};
+}
+
+const jamKeMenit = (jam, menit) => Number(jam *  60 + Number(menit));
+
+let jam = prompt("Jam berapa");
+let menit = prompt("Menit berapa");
+
+console.log(jamKeMenit(jam, menit));
