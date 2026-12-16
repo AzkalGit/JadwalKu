@@ -27,16 +27,25 @@ const jadwal = [
 
 const formatJadwal = (matkul) => `${matkul.title}: ${matkul.start} - ${matkul.end}`;
 
-for (const matkul of jadwal) {
-    console.log(formatJadwal(matkul));
-}
+// for (const matkul of jadwal) {
+//     console.log(formatJadwal(matkul));
+// }
 
-const jamKeMenit = (jam, menit) => {
-    const hasil = Number(jam) * 60 + Number(menit);
-    return hasil;
-}
+jadwal.forEach((matkul) => console.log(formatJadwal(matkul)));
 
-let jam = prompt("Jam berapa");
-let menit = prompt("Menit berapa");
+const judul = jadwal.map((matkul) => matkul.title);
+console.log(judul)
 
-console.log(jamKeMenit(jam, menit));
+const siang = jadwal.filter((matkul) => matkul.start >= "10:00");
+const saring = siang.map((saring) => saring.title);
+console.log(saring);
+
+// const jamKeMenit = (jam, menit) => {
+//     const hasil = Number(jam) * 60 + Number(menit);
+//     return hasil;
+// }
+
+// let jam = prompt("Jam berapa");
+// let menit = prompt("Menit berapa");
+
+// console.log(jamKeMenit(jam, menit));
