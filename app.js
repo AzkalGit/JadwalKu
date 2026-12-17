@@ -49,3 +49,25 @@ console.log(saring);
 // let menit = prompt("Menit berapa");
 
 // console.log(jamKeMenit(jam, menit));
+
+const h1 = document.querySelector("#judul");
+console.log(h1);
+
+// h1 = h1.textContent("title");
+// console.log(h1);
+
+// "judul".textContent = "title"
+
+h1.textContent = "title";
+console.log(h1);
+
+const tombol = document.querySelector(".klik");
+
+tombol.addEventListener("click", () => {
+    if (h1.textContent === "judul") {
+        h1.textContent = "title"
+    } else if (h1.textContent === "title") {
+        h1.textContent = "judul"
+    }
+    console.log(h1);
+});
