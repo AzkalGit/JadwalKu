@@ -50,7 +50,7 @@ console.log(saring);
 
 // console.log(jamKeMenit(jam, menit));
 
-const h1 = document.querySelector("#judul");
+const h1 = document.querySelector("#judul-halaman");
 console.log(h1);
 
 // h1 = h1.textContent("title");
@@ -70,4 +70,35 @@ tombol.addEventListener("click", () => {
         h1.textContent = "judul"
     }
     console.log(h1);
+});
+
+const inputJudul = document.querySelector("#input-judul");
+
+const inputMulai = document.querySelector("#input-mulai");
+
+const inputSelesai = document.querySelector("#input-selesai");
+
+const tombolTambah = document.querySelector("#tombol-tambah");
+
+const daftarKegiatan = document.querySelector("#daftar-kegiatan");
+
+tombolTambah.addEventListener("click", () => {
+    const nilaiJudul = inputJudul.value;
+    const nilaiMulai = inputMulai.value;
+    const nilaiSelesai = inputSelesai.value;
+
+    if (nilaiJudul === "" || nilaiMulai === "" || nilaiSelesai === "") {
+        console.log("isian tidak valid");
+        return;
+    }
+
+    const hasilDaftar = document.createElement("li");
+
+    hasilDaftar.textContent = `${nilaiJudul}: ${nilaiMulai} - ${nilaiSelesai}`;
+
+    daftarKegiatan.appendChild(hasilDaftar);
+
+    inputJudul.value = "";
+    inputMulai.value = "";
+    inputSelesai.value = "";
 });
