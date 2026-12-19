@@ -1,3 +1,5 @@
+//Array of object
+
 const jadwal = [
     { 
         title: "Database", 
@@ -40,23 +42,19 @@ const siang = jadwal.filter((matkul) => matkul.start >= "10:00");
 const saring = siang.map((saring) => saring.title);
 console.log(saring);
 
-// const jamKeMenit = (jam, menit) => {
-//     const hasil = Number(jam) * 60 + Number(menit);
-//     return hasil;
-// }
+const jamKeMenit = (waktu) => {
+    const belah = waktu.split(":");
+    const hasil = Number(belah[0]) * 60 + Number(belah[1]);
+    return hasil;
+};
 
-// let jam = prompt("Jam berapa");
-// let menit = prompt("Menit berapa");
-
-// console.log(jamKeMenit(jam, menit));
+console.log(jamKeMenit("08:00"));
+console.log(jamKeMenit("00:00"));
+console.log(jamKeMenit("08:30"));
+console.log(jamKeMenit("23:59"));
 
 const h1 = document.querySelector("#judul-halaman");
 console.log(h1);
-
-// h1 = h1.textContent("title");
-// console.log(h1);
-
-// "judul".textContent = "title"
 
 h1.textContent = "title";
 console.log(h1);
@@ -92,11 +90,30 @@ tombolTambah.addEventListener("click", () => {
         return;
     }
 
+    const menitMulai = jamKeMenit(nilaiMulai);
+    const menitSelesai = jamKeMenit(nilaiSelesai);
+
+    if (menitMulai >= menitSelesai) {
+        console.log("isian tidak valid");
+        return;
+    }
+
+    // buat elemen, isi, pasang
+
     const hasilDaftar = document.createElement("li");
+    const tombolHapus = document.createElement("button");
+
+    tombolHapus.textContent = "Hapus";
 
     hasilDaftar.textContent = `${nilaiJudul}: ${nilaiMulai} - ${nilaiSelesai}`;
 
     daftarKegiatan.appendChild(hasilDaftar);
+    hasilDaftar.appendChild(tombolHapus);
+
+    tombolHapus.addEventListener("click", () => {
+        // tombolHapus.remove();
+        hasilDaftar.remove();
+    });
 
     inputJudul.value = "";
     inputMulai.value = "";
