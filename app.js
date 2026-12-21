@@ -102,20 +102,38 @@ tombolTambah.addEventListener("click", () => {
 
     const hasilDaftar = document.createElement("li");
     const tombolHapus = document.createElement("button");
+    const tombolCentang = document.createElement("button");
 
-    tombolHapus.textContent = "Hapus";
+    tombolHapus.textContent = "🗑️";
+    tombolCentang.textContent = "✅";
 
     hasilDaftar.textContent = `${nilaiJudul}: ${nilaiMulai} - ${nilaiSelesai}`;
 
     daftarKegiatan.appendChild(hasilDaftar);
     hasilDaftar.appendChild(tombolHapus);
+    hasilDaftar.appendChild(tombolCentang);
 
     tombolHapus.addEventListener("click", () => {
-        // tombolHapus.remove();
         hasilDaftar.remove();
+    });
+
+    tombolCentang.addEventListener("click", () => {
+        hasilDaftar.classList.toggle("garis");
+        if (hasilDaftar.classList.contains("garis")) {
+            tombolCentang.textContent = "↩️";
+        } else {
+            tombolCentang.textContent = "✅";
+        }
     });
 
     inputJudul.value = "";
     inputMulai.value = "";
     inputSelesai.value = "";
+});
+
+const test = document.querySelector(".test");
+const clickTest = document.querySelector(".click-test")
+
+clickTest.addEventListener("click", () => {
+    test.classList.toggle("garis");
 });
