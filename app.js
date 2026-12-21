@@ -80,11 +80,15 @@ const tombolTambah = document.querySelector("#tombol-tambah");
 
 const daftarKegiatan = document.querySelector("#daftar-kegiatan");
 
+const centangSemua = document.querySelector("#centang-semua");
+
+const noCentangSemua = document.querySelector("#no-centang-semua")
+
 const form = document.querySelector("#form");
 
 const pesanEror = document.querySelector("#pesan-eror");
 
-form.addEventListener("submit", () => {
+form.addEventListener("submit", (event) => {
     event.preventDefault();
     pesanEror.textContent = ""
     const nilaiJudul = inputJudul.value;
@@ -137,7 +141,20 @@ form.addEventListener("submit", () => {
     inputSelesai.value = "";
 });
 
-
 form.addEventListener("input", () => {
     pesanEror.textContent = "";
+});
+
+centangSemua.addEventListener("click", () => {
+    const centang = document.querySelectorAll("#daftar-kegiatan li");
+    centang.forEach((nilai) => {
+        nilai.classList.add("garis");
+    });
+});
+
+noCentangSemua.addEventListener("click", () => {
+    const centang = document.querySelectorAll("#daftar-kegiatan li");
+    centang.forEach((nilai) => {
+        nilai.classList.remove("garis");
+    });
 });
