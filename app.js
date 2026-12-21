@@ -80,13 +80,19 @@ const tombolTambah = document.querySelector("#tombol-tambah");
 
 const daftarKegiatan = document.querySelector("#daftar-kegiatan");
 
-tombolTambah.addEventListener("click", () => {
+const form = document.querySelector("#form");
+
+const pesanEror = document.querySelector("#pesan-eror");
+
+form.addEventListener("submit", () => {
+    event.preventDefault();
+    pesanEror.textContent = ""
     const nilaiJudul = inputJudul.value;
     const nilaiMulai = inputMulai.value;
     const nilaiSelesai = inputSelesai.value;
 
     if (nilaiJudul === "" || nilaiMulai === "" || nilaiSelesai === "") {
-        console.log("isian tidak valid");
+        pesanEror.textContent = "eror: form tidak boleh kosong"
         return;
     }
 
@@ -94,7 +100,7 @@ tombolTambah.addEventListener("click", () => {
     const menitSelesai = jamKeMenit(nilaiSelesai);
 
     if (menitMulai >= menitSelesai) {
-        console.log("isian tidak valid");
+        pesanEror.textContent = "eror: jam mulai harus lebih kecil dari jam selesai"
         return;
     }
 
@@ -131,9 +137,7 @@ tombolTambah.addEventListener("click", () => {
     inputSelesai.value = "";
 });
 
-const test = document.querySelector(".test");
-const clickTest = document.querySelector(".click-test")
 
-clickTest.addEventListener("click", () => {
-    test.classList.toggle("garis");
+form.addEventListener("input", () => {
+    pesanEror.textContent = "";
 });
