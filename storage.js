@@ -1,14 +1,15 @@
-let arr = ["a", "b", "c"]
-
 const saveData = (jadwal) => {
-    localStorage.setItem("title", JSON.stringify(jadwal));
+    localStorage.setItem("kegiatan", JSON.stringify(jadwal));
 }
 
 const loadData = () => {
-    return JSON.parse(localStorage.getItem("title"))
+    try {
+        const temp = localStorage.getItem("kegiatan")
+        if (temp === null) {
+            return [];
+        }
+        return JSON.parse(temp);
+    } catch (error) {
+        return [];
+    }
 }
-
-console.log(loadData(arr));
-
-typeof JSON.stringify(["a", "b"])
-typeof JSON.parse('["a","b"]')
