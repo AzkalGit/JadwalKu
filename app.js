@@ -102,6 +102,40 @@ const pesanEror = document.querySelector("#pesan-eror");
 
 const daftarData = loadData()
 
+const render = () => {
+    daftarKegiatan.textContent = "";
+
+    daftarData.forEach((data) => {
+        const hasilDaftar = document.createElement("li");
+        const tombolHapus = document.createElement("button");
+        const tombolCentang = document.createElement("button");
+
+        tombolHapus.textContent = "🗑️";
+        tombolCentang.textContent = "✅";
+
+        hasilDaftar.textContent = `${data.title}: ${data.start} - ${data.end} - ${data.color} ${data.note}`;
+
+        daftarKegiatan.appendChild(hasilDaftar);
+        hasilDaftar.appendChild(tombolHapus);
+        hasilDaftar.appendChild(tombolCentang);
+
+        tombolHapus.addEventListener("click", () => {
+            hasilDaftar.remove();
+        });
+
+        tombolCentang.addEventListener("click", () => {
+            hasilDaftar.classList.toggle("garis");
+            if (hasilDaftar.classList.contains("garis")) {
+                tombolCentang.textContent = "↩️";
+            } else {
+                tombolCentang.textContent = "✅";
+            }
+        });
+    });
+};
+
+render();
+
 form.addEventListener("submit", (event) => {
     event.preventDefault();
     pesanEror.textContent = "";
@@ -146,34 +180,9 @@ form.addEventListener("submit", (event) => {
     daftarData.push(kegiatan);
     saveData(daftarData);
 
+    render();
+
     // buat elemen, isi, pasang
-
-    const hasilDaftar = document.createElement("li");
-    const tombolHapus = document.createElement("button");
-    const tombolCentang = document.createElement("button");
-
-    tombolHapus.textContent = "🗑️";
-    tombolCentang.textContent = "✅";
-
-    hasilDaftar.textContent = `${nilaiJudul}: ${nilaiMulai} - ${nilaiSelesai}`;
-
-    daftarKegiatan.appendChild(hasilDaftar);
-    hasilDaftar.appendChild(tombolHapus);
-    hasilDaftar.appendChild(tombolCentang);
-
-    tombolHapus.addEventListener("click", () => {
-        hasilDaftar.remove();
-    });
-
-    tombolCentang.addEventListener("click", () => {
-        hasilDaftar.classList.toggle("garis");
-        if (hasilDaftar.classList.contains("garis")) {
-            tombolCentang.textContent = "↩️";
-        } else {
-            tombolCentang.textContent = "✅";
-        }
-    });
-
     inputJudul.value = "";
     inputMulai.value = "";
     inputSelesai.value = "";
