@@ -27,6 +27,18 @@ const jadwal = [
 
 ];
 
+const tanggalHariIni = () => {
+    const sekarang = new Date();
+    const tahun = sekarang.getFullYear();
+    const bulan = sekarang.getMonth();
+    const hari = sekarang.getDate();
+    const teksBulan = String(bulan + 1).padStart(2, "0");
+    const teksHari = String(hari).padStart(2, "0");
+    return `${tahun}-${teksBulan}-${teksHari}`
+}
+
+console.log(tanggalHariIni());
+
 const formatJadwal = (matkul) => `${matkul.title}: ${matkul.start} - ${matkul.end}`;
 
 // for (const matkul of jadwal) {
@@ -88,9 +100,11 @@ const form = document.querySelector("#form");
 
 const pesanEror = document.querySelector("#pesan-eror");
 
+daftarData = loadData()
+
 form.addEventListener("submit", (event) => {
     event.preventDefault();
-    pesanEror.textContent = ""
+    pesanEror.textContent = "";
     const nilaiJudul = inputJudul.value;
     const nilaiMulai = inputMulai.value;
     const nilaiSelesai = inputSelesai.value;
@@ -107,6 +121,27 @@ form.addEventListener("submit", (event) => {
         pesanEror.textContent = "eror: jam mulai harus lebih kecil dari jam selesai"
         return;
     }
+
+    const kegiatan = {
+        // otomatis
+        id: crypto.randomUUID(),
+        done: false,
+        deleted: false,
+        updatedAt: Date.now(),
+
+        // sementara
+        type: "event",
+        repeat: "none",
+        groupId: "umum",
+
+        // dari form (masih contoh, perlu kamu ganti)
+        title: nilaiJudul,
+        start: nilaiMulai,
+        end: nilaiSelesai,
+        date: tanggalHariIni(),
+        color: "yellow",
+        note: "kelas 03.02",
+    };
 
     // buat elemen, isi, pasang
 
