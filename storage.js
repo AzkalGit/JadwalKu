@@ -13,3 +13,5 @@ const loadData = () => {
         return [];
     }
 }
+
+console.log(loadData());

@@ -100,7 +100,7 @@ const form = document.querySelector("#form");
 
 const pesanEror = document.querySelector("#pesan-eror");
 
-daftarData = loadData()
+const daftarData = loadData()
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -142,6 +142,9 @@ form.addEventListener("submit", (event) => {
         color: "yellow",
         note: "kelas 03.02",
     };
+
+    daftarData.push(kegiatan);
+    saveData(daftarData);
 
     // buat elemen, isi, pasang
 
