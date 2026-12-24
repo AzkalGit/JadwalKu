@@ -108,7 +108,8 @@ const render = () => {
     daftarData.forEach((data) => {
         if (data.deleted === true) {
             return;
-        };
+        }
+
         const hasilDaftar = document.createElement("li");
         const tombolHapus = document.createElement("button");
         const tombolCentang = document.createElement("button");
@@ -124,18 +125,23 @@ const render = () => {
 
         tombolHapus.addEventListener("click", () => {
             data.deleted = true;
-            data.updatedAt = Date.now();
+            data.updatedAt = Date.now(data);
             saveData(daftarData);
             render();
         });
 
+        if (data.done) {
+            tombolCentang.textContent = "↩️";
+            hasilDaftar.classList.add("garis");
+        } else {
+            tombolCentang.textContent = "✅";
+        }
+
         tombolCentang.addEventListener("click", () => {
-            hasilDaftar.classList.toggle("garis");
-            if (hasilDaftar.classList.contains("garis")) {
-                tombolCentang.textContent = "↩️";
-            } else {
-                tombolCentang.textContent = "✅";
-            }
+            data.done = !data.done;
+            data.updatedAt = Date.now();
+            saveData(daftarData);
+            render();
         });
     });
 };
@@ -199,15 +205,25 @@ form.addEventListener("input", () => {
 });
 
 centangSemua.addEventListener("click", () => {
-    const centang = document.querySelectorAll("#daftar-kegiatan li");
-    centang.forEach((nilai) => {
-        nilai.classList.add("garis");
+    daftarData.forEach((data) => {
+        if (data.deleted === true) {
+            return;
+        }
+        data.done = true;
+        data.updatedAt = Date.now();
     });
+    saveData(daftarData);
+    render();
 });
 
 noCentangSemua.addEventListener("click", () => {
-    const centang = document.querySelectorAll("#daftar-kegiatan li");
-    centang.forEach((nilai) => {
-        nilai.classList.remove("garis");
+    daftarData.forEach((data) => {
+    if (data.deleted === true) {
+        return;
+    }
+        data.done = false;
+        data.updatedAt = Date.now();
     });
+    saveData(daftarData);
+    render();
 });
