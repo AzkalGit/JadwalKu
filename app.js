@@ -106,6 +106,9 @@ const render = () => {
     daftarKegiatan.textContent = "";
 
     daftarData.forEach((data) => {
+        if (data.deleted === true) {
+            return;
+        };
         const hasilDaftar = document.createElement("li");
         const tombolHapus = document.createElement("button");
         const tombolCentang = document.createElement("button");
@@ -120,7 +123,10 @@ const render = () => {
         hasilDaftar.appendChild(tombolCentang);
 
         tombolHapus.addEventListener("click", () => {
-            hasilDaftar.remove();
+            data.deleted = true;
+            data.updatedAt = Date.now();
+            saveData(daftarData);
+            render();
         });
 
         tombolCentang.addEventListener("click", () => {
