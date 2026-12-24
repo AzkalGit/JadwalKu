@@ -218,9 +218,9 @@ centangSemua.addEventListener("click", () => {
 
 noCentangSemua.addEventListener("click", () => {
     daftarData.forEach((data) => {
-    if (data.deleted === true) {
-        return;
-    }
+        if (data.deleted === true) {
+            return;
+        }
         data.done = false;
         data.updatedAt = Date.now();
     });
