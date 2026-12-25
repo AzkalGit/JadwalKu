@@ -14,8 +14,6 @@ const loadData = () => {
     }
 }
 
-const arr = ["kuliah", "olahraga", "Manifest", "belajar"];
-
 const saveGrup = (grup) => {
     localStorage.setItem("grup", JSON.stringify(grup));
 }
@@ -31,7 +29,3 @@ const loadGrup = () => {
         return [];
     }
 }
-
-saveGrup(arr);
-const test = loadGrup();
-console.log(test);

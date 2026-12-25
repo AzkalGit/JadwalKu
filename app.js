@@ -82,25 +82,31 @@ tombol.addEventListener("click", () => {
     console.log(h1);
 });
 
-const inputJudul = document.querySelector("#input-judul");
+// ===== DATA (diambil dari localStorage) =====
+const daftarData = loadData();       // array kegiatan
+const daftarDataGrup = loadGrup();   // array grup
 
-const inputMulai = document.querySelector("#input-mulai");
-
-const inputSelesai = document.querySelector("#input-selesai");
-
-const tombolTambah = document.querySelector("#tombol-tambah");
-
-const daftarKegiatan = document.querySelector("#daftar-kegiatan");
-
-const centangSemua = document.querySelector("#centang-semua");
-
-const noCentangSemua = document.querySelector("#no-centang-semua")
-
+// ===== FORM KEGIATAN =====
 const form = document.querySelector("#form");
-
+const inputJudul = document.querySelector("#input-judul");
+const inputMulai = document.querySelector("#input-mulai");
+const inputSelesai = document.querySelector("#input-selesai");
+const tombolTambah = document.querySelector("#tombol-tambah");
 const pesanEror = document.querySelector("#pesan-eror");
 
-const daftarData = loadData()
+// ===== DAFTAR KEGIATAN =====
+const daftarKegiatan = document.querySelector("#daftar-kegiatan"); // ul kegiatan
+const centangSemua = document.querySelector("#centang-semua");
+const noCentangSemua = document.querySelector("#no-centang-semua");
+
+// ===== FORM GRUP =====
+const formGrup = document.querySelector("#form-grup");
+const inputNamaGrup = document.querySelector("#input-nama-grup");
+const inputWarnaGrup = document.querySelector("#input-warna-grup");
+const pesanErorGrup = document.querySelector("#pesan-eror-grup");
+
+// ===== DAFTAR GRUP =====
+const daftarGrup = document.querySelector("#daftar-grup"); // ul grup (beda dengan daftarDataGrup)
 
 const render = () => {
     daftarKegiatan.textContent = "";
@@ -141,6 +147,30 @@ const render = () => {
             data.done = !data.done;
             data.updatedAt = Date.now();
             saveData(daftarData);
+            render();
+        });
+    });
+
+    daftarGrup.textContent = ""
+    daftarDataGrup.forEach((data) => {
+        if (data.deleted === true) {
+            return;
+        }
+
+        const hasilDaftarGrup = document.createElement("li");
+        const tombolHapusGrup = document.createElement("button");
+
+        tombolHapusGrup.textContent = "🗑️";
+
+        hasilDaftarGrup.textContent = `Nama grup: ${data.name}`;  // isi tulisannya
+        hasilDaftarGrup.style.color = data.color;                 // warna tulisannya
+        daftarGrup.appendChild(hasilDaftarGrup);
+        hasilDaftarGrup.appendChild(tombolHapusGrup);
+
+        tombolHapusGrup.addEventListener("click", () => {
+            data.deleted = true;
+            data.updatedAt = Date.now();
+            saveGrup(daftarDataGrup);
             render();
         });
     });
@@ -198,32 +228,62 @@ form.addEventListener("submit", (event) => {
     inputJudul.value = "";
     inputMulai.value = "";
     inputSelesai.value = "";
-});
-
-form.addEventListener("input", () => {
-    pesanEror.textContent = "";
-});
-
-centangSemua.addEventListener("click", () => {
-    daftarData.forEach((data) => {
-        if (data.deleted === true) {
-            return;
-        }
-        data.done = true;
-        data.updatedAt = Date.now();
     });
+
+    form.addEventListener("input", () => {
+        pesanEror.textContent = "";
+    });
+
+    centangSemua.addEventListener("click", () => {
+        daftarData.forEach((data) => {
+            if (data.deleted === true) {
+                return;
+            }
+            data.done = true;
+            data.updatedAt = Date.now();
+        });
+        saveData(daftarData);
+        render();
+    });
+
+    noCentangSemua.addEventListener("click", () => {
+        daftarData.forEach((data) => {
+            if (data.deleted === true) {
+                return;
+            }
+            data.done = false;
+            data.updatedAt = Date.now();
+        });
+
     saveData(daftarData);
     render();
 });
 
-noCentangSemua.addEventListener("click", () => {
-    daftarData.forEach((data) => {
-        if (data.deleted === true) {
-            return;
-        }
-        data.done = false;
-        data.updatedAt = Date.now();
-    });
-    saveData(daftarData);
+formGrup.addEventListener("submit", (event) => {
+    event.preventDefault();
+    pesanErorGrup.textContent = "";
+
+    const nilaiNamaGrup = inputNamaGrup.value;
+    const nilaiWarnaGrup = inputWarnaGrup.value;
+
+    if (nilaiNamaGrup === "" || nilaiWarnaGrup === "" ) {
+        pesanErorGrup.textContent = "eror: form tidak boleh kosong"
+        return;
+    }
+
+    const grup = {
+        id: crypto.randomUUID(),
+        name: nilaiNamaGrup,
+        color: nilaiWarnaGrup,
+        updatedAt: Date.now(),
+        deleted: false,
+    }
+
+    daftarDataGrup.push(grup);
+    saveGrup(daftarDataGrup);
+
     render();
+
+    inputNamaGrup.value = "";
+    inputWarnaGrup.value = "";
 });
