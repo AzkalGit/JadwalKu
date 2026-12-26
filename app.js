@@ -108,6 +108,8 @@ const pesanErorGrup = document.querySelector("#pesan-eror-grup");
 // ===== DAFTAR GRUP =====
 const daftarGrup = document.querySelector("#daftar-grup"); // ul grup (beda dengan daftarDataGrup)
 
+let grupAktif = null;
+
 const render = () => {
     daftarKegiatan.textContent = "";
 
@@ -159,15 +161,23 @@ const render = () => {
 
         const hasilDaftarGrup = document.createElement("li");
         const tombolHapusGrup = document.createElement("button");
+        const tombolHasilDaftarGrup = document.createElement("button")
 
         tombolHapusGrup.textContent = "🗑️";
 
-        hasilDaftarGrup.textContent = `Nama grup: ${data.name}`;  // isi tulisannya
-        hasilDaftarGrup.style.color = data.color;                 // warna tulisannya
+        tombolHasilDaftarGrup.textContent = `Nama grup: ${data.name}`;  // isi tulisannya
+        tombolHasilDaftarGrup.style.color = data.color;                 // warna tulisannya
         daftarGrup.appendChild(hasilDaftarGrup);
+        hasilDaftarGrup.appendChild(tombolHasilDaftarGrup);
         hasilDaftarGrup.appendChild(tombolHapusGrup);
 
+        hasilDaftarGrup.addEventListener("click", () => {
+            grupAktif = data.id;
+            render();
+        });
+
         tombolHapusGrup.addEventListener("click", () => {
+            event.stopPropagation()
             data.deleted = true;
             data.updatedAt = Date.now();
             saveGrup(daftarDataGrup);
@@ -204,11 +214,11 @@ form.addEventListener("submit", (event) => {
         done: false,
         deleted: false,
         updatedAt: Date.now(),
+        groupId: grupAktif,
 
         // sementara
         type: "event",
         repeat: "none",
-        groupId: "umum",
 
         // dari form (masih contoh, perlu kamu ganti)
         title: nilaiJudul,
@@ -282,6 +292,7 @@ formGrup.addEventListener("submit", (event) => {
     daftarDataGrup.push(grup);
     saveGrup(daftarDataGrup);
 
+    grupAktif = grup.id
     render();
 
     inputNamaGrup.value = "";
