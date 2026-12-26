@@ -1,88 +1,5 @@
-//Array of object
-
-const jadwal = [
-    { 
-        title: "Database", 
-        start: "08:00", 
-        end: "08:50" 
-    },
-
-    { 
-        title: "Komdat", 
-        start: "09:00", 
-        end: "09:50" 
-    },
-
-    { 
-        title: "kewirausahaan", 
-        start: "10:00", 
-        end: "10:50" 
-    },
-
-    { 
-        title: "pemrograman 2", 
-        start: "11:00", 
-        end: "11:50" 
-    },
-
-];
-
-const tanggalHariIni = () => {
-    const sekarang = new Date();
-    const tahun = sekarang.getFullYear();
-    const bulan = sekarang.getMonth();
-    const hari = sekarang.getDate();
-    const teksBulan = String(bulan + 1).padStart(2, "0");
-    const teksHari = String(hari).padStart(2, "0");
-    return `${tahun}-${teksBulan}-${teksHari}`
-}
-
-console.log(tanggalHariIni());
-
-const formatJadwal = (matkul) => `${matkul.title}: ${matkul.start} - ${matkul.end}`;
-
-// for (const matkul of jadwal) {
-//     console.log(formatJadwal(matkul));
-// }
-
-jadwal.forEach((matkul) => console.log(formatJadwal(matkul)));
-
-const judul = jadwal.map((matkul) => matkul.title);
-console.log(judul)
-
-const siang = jadwal.filter((matkul) => matkul.start >= "10:00");
-const saring = siang.map((saring) => saring.title);
-console.log(saring);
-
-const jamKeMenit = (waktu) => {
-    const belah = waktu.split(":");
-    const hasil = Number(belah[0]) * 60 + Number(belah[1]);
-    return hasil;
-};
-
-console.log(jamKeMenit("08:00"));
-console.log(jamKeMenit("00:00"));
-console.log(jamKeMenit("08:30"));
-console.log(jamKeMenit("23:59"));
-
-const h1 = document.querySelector("#judul-halaman");
-console.log(h1);
-
-h1.textContent = "title";
-console.log(h1);
-
-const tombol = document.querySelector(".klik");
-
-tombol.addEventListener("click", () => {
-    if (h1.textContent === "judul") {
-        h1.textContent = "title"
-    } else if (h1.textContent === "title") {
-        h1.textContent = "judul"
-    }
-    console.log(h1);
-});
-
 // ===== DATA (diambil dari localStorage) =====
+let grupAktif = null;
 const daftarData = loadData();       // array kegiatan
 const daftarDataGrup = loadGrup();   // array grup
 
@@ -104,17 +21,38 @@ const formGrup = document.querySelector("#form-grup");
 const inputNamaGrup = document.querySelector("#input-nama-grup");
 const inputWarnaGrup = document.querySelector("#input-warna-grup");
 const pesanErorGrup = document.querySelector("#pesan-eror-grup");
+const grupSaatIni = document.querySelector("#grup-aktif")
 
 // ===== DAFTAR GRUP =====
 const daftarGrup = document.querySelector("#daftar-grup"); // ul grup (beda dengan daftarDataGrup)
 
-let grupAktif = null;
+const jamKeMenit = (waktu) => {
+    const belah = waktu.split(":");
+    const hasil = Number(belah[0]) * 60 + Number(belah[1]);
+    return hasil;
+};
+
+const tanggalHariIni = () => {
+    const sekarang = new Date();
+    const tahun = sekarang.getFullYear();
+    const bulan = sekarang.getMonth();
+    const hari = sekarang.getDate();
+    const teksBulan = String(bulan + 1).padStart(2, "0");
+    const teksHari = String(hari).padStart(2, "0");
+    return `${tahun}-${teksBulan}-${teksHari}`
+}
 
 const render = () => {
     daftarKegiatan.textContent = "";
 
+    const grupDibuka = daftarDataGrup.find((grup) => grup.id === grupAktif);
+    if (grupDibuka) {
+    grupSaatIni.textContent = grupDibuka.name
+    } else {
+        grupSaatIni.textContent = "Grup belum di pilih"
+    }
     daftarData.forEach((data) => {
-        if (data.deleted === true) {
+        if (data.deleted === true || data.groupId !== grupAktif) {
             return;
         }
 
@@ -171,7 +109,7 @@ const render = () => {
         hasilDaftarGrup.appendChild(tombolHasilDaftarGrup);
         hasilDaftarGrup.appendChild(tombolHapusGrup);
 
-        hasilDaftarGrup.addEventListener("click", () => {
+        tombolHasilDaftarGrup.addEventListener("click", () => {
             grupAktif = data.id;
             render();
         });
@@ -191,6 +129,7 @@ render();
 form.addEventListener("submit", (event) => {
     event.preventDefault();
     pesanEror.textContent = "";
+
     const nilaiJudul = inputJudul.value;
     const nilaiMulai = inputMulai.value;
     const nilaiSelesai = inputSelesai.value;
@@ -228,6 +167,11 @@ form.addEventListener("submit", (event) => {
         color: "yellow",
         note: "kelas 03.02",
     };
+
+    if (grupAktif === null) {
+        pesanEror.textContent = "eror: grup belum dipilih!"
+        return;
+    }
 
     daftarData.push(kegiatan);
     saveData(daftarData);
