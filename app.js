@@ -115,10 +115,23 @@ const render = () => {
         });
 
         tombolHapusGrup.addEventListener("click", () => {
+            if (!confirm("Hapus grup ini beserta isinya?")) {
+                return;
+            }
+            if (data.id === grupAktif) {
+                grupAktif = null;
+            } 
             event.stopPropagation()
             data.deleted = true;
             data.updatedAt = Date.now();
             saveGrup(daftarDataGrup);
+            daftarData.forEach((kegiatan) => {
+                if (kegiatan.groupId === data.id) {
+                        kegiatan.deleted = true;
+                        kegiatan.updatedAt = Date.now();
+                    }
+                });
+            saveData(daftarData);
             render();
         });
     });
