@@ -203,7 +203,7 @@ form.addEventListener("submit", (event) => {
 
     centangSemua.addEventListener("click", () => {
         daftarData.forEach((data) => {
-            if (data.deleted === true) {
+            if (data.deleted === true || grupAktif !== data.groupId) {
                 return;
             }
             data.done = true;
